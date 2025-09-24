@@ -62,6 +62,8 @@ export default class TemplateManager {
     this.templatesJSON = null; // All templates currently loaded (JSON)
     this.templatesShouldBeDrawn = true; // Should ALL templates be drawn to the canvas?
     this.tileProgress = new Map(); // Tracks per-tile progress stats {painted, required, wrong}
+    this.highlightErrors = false; // Should wrong pixels be highlighted with red borders?
+    this.wrongPixelsList = []; // List of wrong pixels coordinates for highlighting
   }
 
   /** Retrieves the pixel art canvas.
@@ -209,6 +211,14 @@ export default class TemplateManager {
 
   }
 
+  /** Toggles the highlighting of wrong pixels
+   * @param {boolean} enabled - Whether to enable or disable error highlighting
+   */
+  setHighlightErrors(enabled) {
+    this.highlightErrors = enabled;
+    console.log(`Error highlighting ${enabled ? 'enabled' : 'disabled'}`);
+  }
+
   /** Draws all templates on the specified tile.
    * This method handles the rendering of template overlays on individual tiles.
    * @param {File} tileBlob - The pixels that are placed on a tile
@@ -281,7 +291,8 @@ export default class TemplateManager {
     let paintedCount = 0;
     let wrongCount = 0;
     let requiredCount = 0;
-    
+    const wrongPixels = []; // Store wrong pixel positions for highlighting
+
     const tileBitmap = await createImageBitmap(tileBlob);
 
     const canvas = new OffscreenCanvas(drawSize, drawSize);
@@ -406,6 +417,10 @@ export default class TemplateManager {
                 paintedCount++; // ...the pixel is painted correctly
               } else {
                 wrongCount++; // ...the pixel is NOT painted correctly
+                // Store the position of wrong pixels for highlighting
+                if (this.highlightErrors) {
+                  wrongPixels.push({ x: gx, y: gy });
+                }
               }
             }
           }
@@ -484,6 +499,22 @@ export default class TemplateManager {
 
         // Fallback to drawing raw bitmap if filtering fails
         context.drawImage(template.bitmap, Number(template.pixelCoords[0]) * this.drawMult, Number(template.pixelCoords[1]) * this.drawMult);
+      }
+    }
+
+    // Draw red borders around wrong pixels if highlighting is enabled
+    if (this.highlightErrors && wrongPixels.length > 0) {
+      context.strokeStyle = 'rgba(255, 0, 0, 0.8)'; // Red color with some transparency
+      context.lineWidth = 2;
+
+      // Draw a border around each wrong pixel
+      for (const pixel of wrongPixels) {
+        // Calculate the actual pixel boundaries (remember each pixel is scaled by drawMult)
+        const pixelX = Math.floor(pixel.x / this.drawMult) * this.drawMult;
+        const pixelY = Math.floor(pixel.y / this.drawMult) * this.drawMult;
+
+        // Draw a rectangle around the pixel
+        context.strokeRect(pixelX, pixelY, this.drawMult, this.drawMult);
       }
     }
 

@@ -613,6 +613,16 @@ function buildOverlayMain() {
             instance.handleDisplayStatus(`Disabled templates!`);
           }
         }).buildElement()
+        .addButton({'id': 'bm-button-highlight-errors', 'textContent': '🔴 Errors: OFF', 'title': 'Toggle highlighting of incorrect pixels'}, (instance, button) => {
+          let isHighlightingEnabled = false;
+          button.onclick = () => {
+            isHighlightingEnabled = !isHighlightingEnabled;
+            instance.apiManager?.templateManager?.setHighlightErrors(isHighlightingEnabled);
+            button.textContent = isHighlightingEnabled ? '🔴 Errors: ON' : '🔴 Errors: OFF';
+            button.style.backgroundColor = isHighlightingEnabled ? 'rgba(255, 0, 0, 0.2)' : '';
+            instance.handleDisplayStatus(isHighlightingEnabled ? 'Error highlighting enabled!' : 'Error highlighting disabled!');
+          }
+        }).buildElement()
       .buildElement()
       .addTextarea({'id': overlayMain.outputStatusId, 'placeholder': `Status: Sleeping...\nVersion: ${version}`, 'readOnly': true}).buildElement()
       .addDiv({'id': 'bm-contain-buttons-action'})
