@@ -181,17 +181,17 @@ const apiManager = new ApiManager(templateManager); // Constructs a new ApiManag
 
 overlayMain.setApiManager(apiManager); // Sets the API manager
 
-const storageTemplates = JSON.parse(GM_getValue('bmTemplates', '{}'));
+const storageTemplates = JSON.parse(GM_getValue('bmTemplates-wpl', '{}'));
 console.log(storageTemplates);
 templateManager.importJSON(storageTemplates); // Loads the templates
 
-const userSettings = JSON.parse(GM_getValue('bmUserSettings', '{}')); // Loads the user settings
+const userSettings = JSON.parse(GM_getValue('bmUserSettings-wpl', '{}')); // Loads the user settings
 console.log(userSettings);
 console.log(Object.keys(userSettings).length);
 if (Object.keys(userSettings).length == 0) {
   const uuid = crypto.randomUUID(); // Generates a random UUID
   console.log(uuid);
-  GM.setValue('bmUserSettings', JSON.stringify({
+  GM.setValue('bmUserSettings-wpl', JSON.stringify({
     'uuid': uuid
   }));
 }
@@ -263,7 +263,7 @@ function buildOverlayMain() {
   let isMinimized = false; // Overlay state tracker (false = maximized, true = minimized)
   // Load last saved coordinates (if any)
   let savedCoords = {};
-  try { savedCoords = JSON.parse(GM_getValue('bmCoords', '{}')) || {}; } catch (_) { savedCoords = {}; }
+  try { savedCoords = JSON.parse(GM_getValue('bmCoords-wpl', '{}')) || {}; } catch (_) { savedCoords = {}; }
   const persistCoords = () => {
     try {
       const tx = Number(document.querySelector('#bm-input-tx')?.value || '');
@@ -271,7 +271,7 @@ function buildOverlayMain() {
       const px = Number(document.querySelector('#bm-input-px')?.value || '');
       const py = Number(document.querySelector('#bm-input-py')?.value || '');
       const data = { tx, ty, px, py };
-      GM.setValue('bmCoords', JSON.stringify(data));
+      GM.setValue('bmCoords-wpl', JSON.stringify(data));
     } catch (_) {}
   };
   
@@ -329,7 +329,8 @@ function buildOverlayMain() {
               '#bm-input-file-template',           // Template file upload interface
               '#bm-contain-buttons-action',        // Action buttons container
               `#${instance.outputStatusId}`,       // Status log textarea for user feedback
-              '#bm-contain-colorfilter'            // Color filter UI
+              '#bm-contain-colorfilter',           // Color filter UI
+              '#bm-button-highlight-errors'        // Error highlighting toggle button
             ];
             
             // Apply visibility changes to all toggleable elements
@@ -475,7 +476,8 @@ function buildOverlayMain() {
           });
         }
       ).buildElement()
-      .addHeader(1, {'textContent': name}).buildElement()
+      .addHeader(1, {'textContent': 'Blue Marble'}).buildElement()
+      .addSmall({'textContent': 'Webdev Team Edition', 'style': 'display: block; margin-top: -0.5em; margin-bottom: 0.5em; color: #d3d3d3;'}).buildElement()
     .buildElement()
 
     .addHr().buildElement()
@@ -639,7 +641,7 @@ function buildOverlayMain() {
           .addButton({'id': 'bm-button-website', 'className': 'bm-help', 'innerHTML': '🌐', 'title': 'Official Blue Marble Website'}, 
             (instance, button) => {
             button.addEventListener('click', () => {
-              window.open('https://bluemarble.camilledaguin.fr/', '_blank', 'noopener noreferrer');
+              window.open('https://github.com/clementdugal/Wplace-BlueMarble', '_blank', 'noopener noreferrer');
             });
           }).buildElement()
         .buildElement()
@@ -710,7 +712,7 @@ function buildOverlayMain() {
           if (t && key && templateManager.templatesJSON?.templates?.[key]) {
             templateManager.templatesJSON.templates[key].palette = t.colorPalette;
             // persist immediately
-            GM.setValue('bmTemplates', JSON.stringify(templateManager.templatesJSON));
+            GM.setValue('bmTemplates-wpl', JSON.stringify(templateManager.templatesJSON));
           }
         } catch (_) {}
       });
@@ -762,9 +764,9 @@ function buildTelemetryOverlay(overlay) {
         .addDiv({style: 'width: fit-content; margin: auto; text-align: center;'})
           .addButton({'id': 'bm-button-telemetry-enable', 'textContent': 'Enable Telemetry', 'style': 'margin-right: 2ch;'}, (instance, button) => {
             button.onclick = () => {
-              const userSettings = JSON.parse(GM_getValue('bmUserSettings', '{}'));
+              const userSettings = JSON.parse(GM_getValue('bmUserSettings-wpl', '{}'));
               userSettings.telemetry = 1;
-              GM.setValue('bmUserSettings', JSON.stringify(userSettings));
+              GM.setValue('bmUserSettings-wpl', JSON.stringify(userSettings));
               const element = document.getElementById('bm-overlay-telemetry');
               if (element) {
                 element.style.display = 'none';
@@ -773,9 +775,9 @@ function buildTelemetryOverlay(overlay) {
           }).buildElement()
           .addButton({'id': 'bm-button-telemetry-disable', 'textContent': 'Disable Telemetry'}, (instance, button) => {
             button.onclick = () => {
-              const userSettings = JSON.parse(GM_getValue('bmUserSettings', '{}'));
+              const userSettings = JSON.parse(GM_getValue('bmUserSettings-wpl', '{}'));
               userSettings.telemetry = 0;
-              GM.setValue('bmUserSettings', JSON.stringify(userSettings));
+              GM.setValue('bmUserSettings-wpl', JSON.stringify(userSettings));
               const element = document.getElementById('bm-overlay-telemetry');
               if (element) {
                 element.style.display = 'none';

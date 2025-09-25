@@ -147,7 +147,7 @@ export default class ApiManager {
 
     console.log('Sending heartbeat to telemetry server...');
 
-    let userSettings = GM_getValue('bmUserSettings', '{}')
+    let userSettings = GM_getValue('bmUserSettings-wpl', '{}')
     userSettings = JSON.parse(userSettings);
 
     if (!userSettings || !userSettings.telemetry || !userSettings.uuid) {
