@@ -141,13 +141,14 @@ div#bm-overlay, div#bm-overlay-telemetry {
   padding: 0 !important; /* Overrides the padding in "#bm-overlay button" */
 }
 
-/* Error highlighting toggle button */
-#bm-button-highlight-errors {
+/* Error highlighting and background toggle buttons */
+#bm-button-highlight-errors,
+#bm-button-background {
   transition: all 0.3s ease;
-  margin-top: 0.5em;
 }
 
-#bm-button-highlight-errors:hover {
+#bm-button-highlight-errors:hover,
+#bm-button-background:hover {
   transform: scale(1.05);
 }
 

@@ -330,7 +330,8 @@ function buildOverlayMain() {
               '#bm-contain-buttons-action',        // Action buttons container
               `#${instance.outputStatusId}`,       // Status log textarea for user feedback
               '#bm-contain-colorfilter',           // Color filter UI
-              '#bm-button-highlight-errors'        // Error highlighting toggle button
+              '#bm-button-highlight-errors',       // Error highlighting toggle button
+              '#bm-button-background'              // Background toggle button
             ];
             
             // Apply visibility changes to all toggleable elements
@@ -476,8 +477,10 @@ function buildOverlayMain() {
           });
         }
       ).buildElement()
-      .addHeader(1, {'textContent': 'Blue Marble'}).buildElement()
-      .addSmall({'textContent': 'Webdev Team Edition', 'style': 'display: block; margin-top: -0.5em; margin-bottom: 0.5em; color: #d3d3d3;'}).buildElement()
+      .addDiv({'style': 'display: inline-block; vertical-align: middle;'})
+        .addHeader(1, {'textContent': 'Blue Marble', 'style': 'margin: 0; line-height: 1.2;'}).buildElement()
+        .addSmall({'textContent': 'Webdev Team Edition', 'style': 'display: block; color: #d3d3d3; font-size: small; margin: 0; line-height: 1;'}).buildElement()
+      .buildElement()
     .buildElement()
 
     .addHr().buildElement()
@@ -615,16 +618,43 @@ function buildOverlayMain() {
             instance.handleDisplayStatus(`Disabled templates!`);
           }
         }).buildElement()
-        .addButton({'id': 'bm-button-highlight-errors', 'textContent': '🔴 Errors: OFF', 'title': 'Toggle highlighting of incorrect pixels'}, (instance, button) => {
-          let isHighlightingEnabled = false;
-          button.onclick = () => {
-            isHighlightingEnabled = !isHighlightingEnabled;
-            instance.apiManager?.templateManager?.setHighlightErrors(isHighlightingEnabled);
-            button.textContent = isHighlightingEnabled ? '🔴 Errors: ON' : '🔴 Errors: OFF';
-            button.style.backgroundColor = isHighlightingEnabled ? 'rgba(255, 0, 0, 0.2)' : '';
-            instance.handleDisplayStatus(isHighlightingEnabled ? 'Error highlighting enabled!' : 'Error highlighting disabled!');
-          }
-        }).buildElement()
+        .addDiv({'style': 'display: flex; gap: 0.5ch;'})
+          .addButton({'id': 'bm-button-highlight-errors', 'textContent': '🔴 Errors: OFF', 'title': 'Toggle highlighting of incorrect pixels'}, (instance, button) => {
+            let isHighlightingEnabled = false;
+            button.onclick = () => {
+              isHighlightingEnabled = !isHighlightingEnabled;
+              instance.apiManager?.templateManager?.setHighlightErrors(isHighlightingEnabled);
+              button.textContent = isHighlightingEnabled ? '🔴 Errors: ON' : '🔴 Errors: OFF';
+              button.style.backgroundColor = isHighlightingEnabled ? 'rgba(255, 0, 0, 0.2)' : '';
+              instance.handleDisplayStatus(isHighlightingEnabled ? 'Error highlighting enabled!' : 'Error highlighting disabled!');
+            }
+          }).buildElement()
+          .addButton({'id': 'bm-button-background', 'textContent': '⛔ BG', 'title': 'Toggle background under template pixels'}, (instance, button) => {
+            let backgroundMode = 0; // 0 = off, 1 = white, 2 = black
+            button.onclick = () => {
+              backgroundMode = (backgroundMode + 1) % 3;
+              instance.apiManager?.templateManager?.setBackgroundMode(backgroundMode);
+
+              switch(backgroundMode) {
+                case 0:
+                  button.textContent = '⛔ BG';
+                  button.style.backgroundColor = '';
+                  instance.handleDisplayStatus('Background disabled!');
+                  break;
+                case 1:
+                  button.textContent = '⚪ BG';
+                  button.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
+                  instance.handleDisplayStatus('White background enabled!');
+                  break;
+                case 2:
+                  button.textContent = '⚫ BG';
+                  button.style.backgroundColor = 'rgba(0, 0, 0, 0.2)';
+                  instance.handleDisplayStatus('Black background enabled!');
+                  break;
+              }
+            }
+          }).buildElement()
+        .buildElement()
       .buildElement()
       .addTextarea({'id': overlayMain.outputStatusId, 'placeholder': `Status: Sleeping...\nVersion: ${version}`, 'readOnly': true}).buildElement()
       .addDiv({'id': 'bm-contain-buttons-action'})

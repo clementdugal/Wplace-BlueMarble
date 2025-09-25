@@ -1,13 +1,13 @@
 // ==UserScript==
-// @name         Blue Marble - Wrong Pixel Locator
-// @namespace    https://github.com/SwingTheVine/
+// @name         Blue Marble - Webdev Team Edition
+// @namespace    https://github.com/clementdugal/
 // @version      0.84.1
-// @description  Modified version of Blue Marble with wrong pixel highlighting. A userscript to automate and/or enhance the user experience on Wplace.live. Make sure to comply with the site's Terms of Service, and rules! This script is not affiliated with Wplace.live in any way, use at your own risk. This script is not affiliated with TamperMonkey. The author of this userscript is not responsible for any damages, issues, loss of data, or punishment that may occur as a result of using this script. This script is provided "as is" under the MPL-2.0 license. The "Blue Marble" icon is licensed under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication. The image is owned by NASA.
-// @author       SwingTheVine
+// @description  Webdev Team Edition of Blue Marble. A userscript to automate and/or enhance the user experience on Wplace.live. Make sure to comply with the site's Terms of Service, and rules! This script is not affiliated with Wplace.live in any way, use at your own risk. This script is not affiliated with TamperMonkey. The author of this userscript is not responsible for any damages, issues, loss of data, or punishment that may occur as a result of using this script. This script is provided "as is" under the MPL-2.0 license. The "Blue Marble" icon is licensed under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication. The image is owned by NASA.
+// @author       SwingTheVine, Webdev Team
 // @license      MPL-2.0
 // @supportURL   https://discord.gg/tpeBPy46hf
-// @homepageURL  https://bluemarble.camilledaguin.fr/
-// @icon         https://raw.githubusercontent.com/SwingTheVine/Wplace-BlueMarble/051271c433a42db968a865b00f81bb979ee7d13f/dist/assets/Favicon.png
+// @homepageURL  https://github.com/clementdugal/Wplace-BlueMarble
+// @icon         https://raw.githubusercontent.com/clementdugal/Wplace-BlueMarble/main/dist/assets/Favicon.png
 // @updateURL    https://github.com/clementdugal/Wplace-BlueMarble/releases/latest/download/BlueMarble.user.js
 // @downloadURL  https://github.com/clementdugal/Wplace-BlueMarble/releases/latest/download/BlueMarble.user.js
 // @match        https://wplace.live/*

@@ -64,6 +64,7 @@ export default class TemplateManager {
     this.tileProgress = new Map(); // Tracks per-tile progress stats {painted, required, wrong}
     this.highlightErrors = false; // Should wrong pixels be highlighted with red borders?
     this.wrongPixelsList = []; // List of wrong pixels coordinates for highlighting
+    this.backgroundMode = 0; // Background mode: 0 = off, 1 = white, 2 = black
   }
 
   /** Retrieves the pixel art canvas.
@@ -219,6 +220,15 @@ export default class TemplateManager {
     console.log(`Error highlighting ${enabled ? 'enabled' : 'disabled'}`);
   }
 
+  /** Sets the background mode for template rendering
+   * @param {number} mode - Background mode: 0 = off, 1 = white, 2 = black
+   */
+  setBackgroundMode(mode) {
+    this.backgroundMode = mode;
+    const modes = ['disabled', 'white', 'black'];
+    console.log(`Background mode set to ${modes[mode] || 'unknown'}`);
+  }
+
   /** Draws all templates on the specified tile.
    * This method handles the rendering of template overlays on individual tiles.
    * @param {File} tileBlob - The pixels that are placed on a tile
@@ -306,6 +316,24 @@ export default class TemplateManager {
     context.clip();
 
     context.clearRect(0, 0, drawSize, drawSize); // Draws transparent background
+
+    // Draw background under ALL templates if enabled (before everything else)
+    if (this.backgroundMode > 0) {
+      console.log(`Drawing background mode ${this.backgroundMode}`);
+      const bgColor = this.backgroundMode === 1 ? 'white' : 'black';
+      context.fillStyle = bgColor;
+
+      // Draw background for each template area
+      for (const template of templatesToDraw) {
+        const templateX = Number(template.pixelCoords[0]) * this.drawMult;
+        const templateY = Number(template.pixelCoords[1]) * this.drawMult;
+        const templateWidth = template.bitmap.width;
+        const templateHeight = template.bitmap.height;
+
+        context.fillRect(templateX, templateY, templateWidth, templateHeight);
+      }
+    }
+
     context.drawImage(tileBitmap, 0, 0, drawSize, drawSize);
 
     // Grab a snapshot of the tile pixels BEFORE we draw any template overlays
